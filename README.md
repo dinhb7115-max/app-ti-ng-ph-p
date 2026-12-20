@@ -1,22 +1,17 @@
-# 🇫🇷 Français Quotidien
+# Polyglot Daily (PWA)
 
-Web app (PWA) luyện tiếng Pháp mỗi ngày: nghe · nói · đọc · viết, thư viện tài liệu cá nhân và bài kiểm tra trình độ B2–C2.
+Luyện Pháp / Anh / Trung / Việt. Giao diện và phần giải thích đổi được giữa Việt, Pháp, Anh, Trung.
+HTML/CSS/JS thuần, không cần build.
 
-## Chạy trên GitHub Pages
-1. Tạo repo mới trên GitHub (ví dụ `francais-quotidien`), đẩy toàn bộ file trong thư mục này lên nhánh `main`.
-2. Vào **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
-3. Sau 1–2 phút, app chạy tại `https://<tên-github>.github.io/francais-quotidien/`.
+## Đưa lên GitHub Pages
+1. Tạo repo, upload toàn bộ file trong thư mục này lên nhánh `main`.
+2. Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.
+3. Mở `https://<tên-github>.github.io/<tên-repo>/`.
 
-## Cài như app
-- Android (Chrome): menu ⋮ → *Cài đặt ứng dụng* / *Thêm vào màn hình chính*
-- iPhone (Safari): Chia sẻ → *Thêm vào MH chính*
-- Máy tính (Chrome/Edge): biểu tượng cài đặt trên thanh địa chỉ
-
-## Cấu trúc
-- `index.html` – toàn bộ giao diện và logic
-- `manifest.json` – thông tin app và icon
-- `service-worker.js` – chạy offline (đổi `CACHE = "fq-v2"` mỗi khi cập nhật để người dùng nhận bản mới)
-- `icons/` – icon 192 và 512
-
-## Chỉnh nội dung
-Các bài học nằm ở đầu phần `<script>` trong `index.html`: `LISTEN`, `SPEAK`, `READ`, `WRITE`, `TEST`. Thêm phần tử vào các mảng này để có thêm bài.
+## Chỉnh nội dung (đầu phần <script> trong index.html)
+- `Q`: câu ngữ pháp (ngôn ngữ, câu có ___, [đáp án đúng, sai, sai], mã quy tắc, [mã từ vựng])
+- `R`: giải thích quy tắc theo 4 ngôn ngữ [vi, en, fr, zh]
+- `C`: từ vựng [fr, en, zh, pinyin, vi]
+- `SM`: bài báo mẫu và 1 câu hỏi cho mỗi ngôn ngữ
+- Tiếng Trung: viết `chữ|pinyin` cách nhau bằng dấu cách để hiện pinyin phía trên chữ Hán.
+- Mỗi lần cập nhật, đổi `pd-v1` thành `pd-v2`… trong `service-worker.js`.
