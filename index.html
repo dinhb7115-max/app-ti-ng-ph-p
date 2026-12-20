@@ -10,16 +10,18 @@
 <meta name="apple-mobile-web-app-title" content="Polyglot">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6EBD9;--cd:#FFF8EC;--tx:#3E3426;--mu:#7A6C58;--ol:#5F6B4C;--os:#E1E6D0;--tc:#C47563;--ts:#F5DAD0;--bd:#E6D6BC;--sh:#D9CBB0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root{--bg:#272219;--cd:#342E23;--tx:#F1E7D3;--mu:#B5A68C;--ol:#9DAE80;--os:#3C4430;--tc:#E09A89;--ts:#4A332D;--bd:#4A4132;--sh:#1B1812;color-scheme:dark}}
+:root{--bg:#F6EBD9;--cd:#FFF8EC;--tx:#3E3426;--mu:#7A6C58;--ol:#5F6B4C;--os:#E1E6D0;--tc:#C47563;--ts:#F5DAD0;--bd:#E6D6BC;--sh:#D9CBB0;--c1:#DDE4C8;--c2:#F4D3C8;--c3:#EEDC9F;--c4:#FFF1D8;--c5:#E4D5BE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#272219;--cd:#342E23;--tx:#F1E7D3;--mu:#B5A68C;--ol:#9DAE80;--os:#3C4430;--tc:#E09A89;--ts:#4A332D;--bd:#4A4132;--sh:#1B1812;--c1:#3C4430;--c2:#4A332D;--c3:#4A4126;--c4:#3B3326;--c5:#453B2D;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
-header,nav,main{max-width:760px;margin:auto;padding-left:16px;padding-right:16px}
-header{padding-top:16px}h1{margin:0 0 8px;font-size:1.4rem}h1 span{color:var(--ol)}
+body{margin:0;color:var(--tx);font:16px/1.6 "Nunito",system-ui,-apple-system,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif;background:radial-gradient(circle at 92% 0%,var(--c2) 0,transparent 30%),radial-gradient(circle at 0% 100%,var(--c1) 0,transparent 34%),var(--bg);background-attachment:fixed;min-height:100vh}
+h1{margin:0 0 10px;font-size:1.35rem;font-weight:800}h1 span{color:var(--ol)}
 .sel{display:flex;gap:10px;flex-wrap:wrap}.sel label{flex:1;min-width:140px;font-size:.75rem;color:var(--mu)}
 select,textarea,input{width:100%;font:inherit;color:var(--tx);background:var(--cd);border:2px solid var(--bd);border-radius:14px;padding:9px 12px}
-nav{display:flex;gap:6px;padding-top:10px;padding-bottom:4px;overflow-x:auto}
+
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:9px 16px;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s}
 button:active{transform:scale(.94)}
 nav button{flex:none;background:var(--cd);color:var(--tx);border:2px solid var(--bd);border-radius:99px}
@@ -43,13 +45,48 @@ ruby rt{font-size:.6em;color:var(--mu)}
 input.cl{width:auto;display:inline-block;padding:2px 8px;border-radius:10px}
 .dot{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:9;animation:pop .8s ease-out forwards}
 @keyframes pop{from{transform:scale(.5);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+.shell{max-width:1120px;margin:auto;padding:16px}
+aside{margin-bottom:6px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px}
+nav button{font-weight:700}nav button:hover{background:var(--os)}
+.card{background:var(--tint,var(--cd))}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--c3),var(--c2));margin-top:0}
+.hero h2{margin:0;font-size:1.5rem;font-weight:800}.hero p{margin:2px 0 8px}
+.pill{display:inline-block;background:var(--cd);border-radius:99px;padding:4px 14px;font-weight:700}
+.ring{position:relative;width:104px;height:104px;flex:none}.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}.ring .tr{stroke:var(--cd);opacity:.7}
+.ring .fg{stroke:var(--ol);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.25rem;font-weight:800}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0}
+.sk{display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:150px;padding:20px;border-radius:24px;text-align:left;color:var(--tx);box-shadow:4px 6px 0 var(--sh);animation:in .5s cubic-bezier(.22,1,.36,1) backwards}
+.sk:hover{transform:translateY(-4px)}
+.sk .row{display:flex;justify-content:space-between;align-items:flex-start}
+.ic{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;background:color-mix(in srgb,var(--cd) 70%,transparent)}
+.ck{width:28px;height:28px;border-radius:50%;border:2px dashed var(--mu);display:grid;place-items:center;font-weight:800;color:var(--cd)}
+.ck.on{background:var(--ol);border:0}
+.sn{font-weight:800;font-size:1.2rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 16px}
+@media(min-width:900px){
+.shell{display:grid;grid-template-columns:250px 1fr;gap:28px;padding:32px 24px;align-items:start}
+aside{position:sticky;top:24px;background:var(--cd);border-radius:24px;padding:20px;box-shadow:4px 6px 0 var(--sh)}
+nav{flex-direction:column;overflow:visible}nav button{text-align:left;border-radius:16px;padding:12px 14px}
+.sel{flex-direction:column}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.hero{padding:26px 30px}.hero h2{font-size:1.8rem}.ring{width:120px;height:120px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Polyglot <span>Daily</span></h1>
-<div class="sel"><label><span id="l1"></span><select id="tl"></select></label><label><span id="l2"></span><select id="ul"></select></label></div></header>
-<nav id="nav"></nav><main id="app"></main>
+<div class="shell">
+<aside><h1>🌿 Polyglot <span>Daily</span></h1>
+<div class="sel"><label><span id="l1"></span><select id="tl"></select></label><label><span id="l2"></span><select id="ul"></select></label></div>
+<nav id="nav"></nav></aside>
+<main>
+<section class="card hero"><div><h2 id="gh"></h2><p id="gs" class="mu"></p><span class="pill" id="sk"></span></div>
+<div class="ring"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="42"/><circle class="fg" id="rc" cx="50" cy="50" r="42"/></svg><b id="rn"></b></div></section>
+<div id="app"></div>
+</main></div>
 <script>
 var LG=[["fr","Français","fr-FR"],["en","English","en-US"],["zh","中文","zh-CN"],["vi","Tiếng Việt","vi-VN"]],LI={vi:0,en:1,fr:2,zh:3},LN={fr:"French",en:"English",zh:"Chinese",vi:"Vietnamese"};
 var K="tl ul gr ar st ok ko you right rule vocab next score again paste sample go rd ls sp wr fill chk key keynote ai sum use none busy".split(" ");
@@ -58,6 +95,9 @@ vi:"Đang học|Giải thích bằng|Ngữ pháp|Bài báo|Cài đặt|Chính x�
 en:"Learning|Explain in|Grammar|Articles|Settings|Correct!|Not quite|You chose|Correct answer|Structure & reason|Vocabulary|Next|Score|Again|Paste an article (target language)…|Sample|Start|Reading|Listening|Speaking|Writing|Fill in the missing words|Check|Anthropic API key (optional)|The key stays on your device and goes straight to Anthropic. Without a key, basic mode still works.|Generate with AI|Summarize the text in 3 sentences.|Write 3 sentences using:|No basic questions for this text (API key needed).|Generating…",
 fr:"J’apprends|Expliquer en|Grammaire|Articles|Réglages|Correct !|Pas tout à fait|Vous avez choisi|Bonne réponse|Structure et raison|Vocabulaire|Suivant|Score|Recommencer|Collez un article (langue cible)…|Exemple|Commencer|Lecture|Écoute|Oral|Écriture|Complétez les mots manquants|Vérifier|Clé API Anthropic (facultatif)|La clé reste sur votre appareil et part directement vers Anthropic. Sans clé, le mode de base fonctionne.|Générer avec l’IA|Résumez le texte en 3 phrases.|Écrivez 3 phrases avec :|Pas de questions de base pour ce texte (clé API requise).|Génération…",
 zh:"学习语言|讲解语言|语法|文章|设置|正确！|不太对|你选了|正确答案|结构与原因|词汇|下一题|得分|重来|粘贴文章（目标语言）…|示例|开始|阅读|听力|口语|写作|填写缺失的词|检查|Anthropic API 密钥（可选）|密钥仅保存在你的设备上，并直接发送给 Anthropic。没有密钥也可使用基础模式。|用 AI 生成|用三句话概括全文。|用这些词造三个句子：|此文章没有基础题（需要 API 密钥）。|生成中…"};
+K=K.concat("hm gm ga ge goal fin days".split(" "));
+var X={vi:"Hôm nay|Chào buổi sáng|Chào buổi chiều|Chào buổi tối|Hôm nay bạn đã hoàn thành % / 5 hoạt động|Tuyệt vời! Bạn đã hoàn thành mục tiêu hôm nay|ngày liên tiếp",en:"Today|Good morning|Good afternoon|Good evening|You have completed % / 5 activities today|Great job! Daily goal complete|day streak",fr:"Aujourd’hui|Bonjour|Bon après-midi|Bonsoir|Vous avez fait % / 5 activités aujourd’hui|Bravo ! Objectif du jour atteint|jours de suite",zh:"今天|早上好|下午好|晚上好|今天已完成 % / 5 项活动|太棒了！今日目标已完成|天连续学习"};
+for(var xk in X)T[xk]+="|"+X[xk];
 var R={
 subj:["« Il faut que » + subjonctif: que tu sois (không dùng indicatif es/seras).","“Il faut que” + subjunctive: que tu sois (not the indicative es/seras).","« Il faut que » exige le subjonctif : que tu sois (pas l’indicatif).","“Il faut que”后接虚拟式：que tu sois（不用直陈式）。"],
 cond:["Điều kiện loại 2: si/if + quá khứ (imparfait/past simple) → conditionnel/would + V (je pourrais, I would).","Type 2 conditional: si/if + past (imparfait/past simple) → conditionnel/would + verb (je pourrais, I would).","Hypothèse irréelle : si/if + imparfait/past simple → conditionnel/would (je pourrais, I would).","非真实条件句：si/if + 过去式 → 条件式/would + 动词（je pourrais, I would）。"],
@@ -92,7 +132,7 @@ en:{s:["Cities are changing quickly.","Many residents now prefer cycling to driv
 zh:{s:["越来越多|yuè lái yuè duō 的|de 人|rén 选择|xuǎnzé 骑|qí 自行车|zìxíngchē 上班|shàngbān 。","这样|zhèyàng 不但|búdàn 可以|kěyǐ 锻炼|duànliàn 身体|shēntǐ ， 还|hái 能|néng 减少|jiǎnshǎo 空气|kōngqì 污染|wūrǎn 。","不过|búguò ， 有些|yǒuxiē 人|rén 担心|dānxīn 道路|dàolù 不够|búgòu 安全|ānquán 。"],q:["有些人担心什么？",["道路不够安全","天气太冷","车太贵"]]},
 vi:{s:["Mùa mưa ở Hà Nội thường kéo dài vài tháng.","Nhiều người chọn đi xe máy, nhưng đường phố hay bị ngập.","Vì vậy, chính quyền đang xây thêm hệ thống thoát nước."],q:["Vì sao đường phố gặp vấn đề?",["Hay bị ngập","Quá hẹp","Không có xe"]]}};
 
-var S={tl:"fr",ul:"vi",key:""};
+var S={tl:"fr",ul:"vi",key:"",done:{},streak:0,last:""};
 try{Object.assign(S,JSON.parse(localStorage.getItem("pd")||"{}"))}catch(e){}
 function save(){try{localStorage.setItem("pd",JSON.stringify(S))}catch(e){}}
 function t(k){return T[S.ul].split("|")[K.indexOf(k)]}
@@ -109,6 +149,12 @@ function burst(e){var cs=["#5F6B4C","#B09A6E","#E8A99A","#F0D9A0"];for(var i=0;i
 function tk(s,l){s=s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");return l==="zh"?s.replace(/[^\u4e00-\u9fff]/g,"").split(""):s.replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(Boolean)}
 function segs(all,l){try{return Array.from(new Intl.Segmenter(l,{granularity:"word"}).segment(all))}catch(e){return all.split(/(\s+)/).map(function(x){return{segment:x,isWordLike:/\S/.test(x)}})}}
 
+var TD=new Date().toLocaleDateString("sv-SE");
+function nd(){return Object.keys(S.done[TD]||{}).length}
+function mark(k){var d=S.done[TD]=S.done[TD]||{};if(d[k])return;d[k]=1;if(S.last!==TD){var y=new Date(Date.now()-864e5).toLocaleDateString("sv-SE");S.streak=S.last===y?S.streak+1:1;S.last=TD}save();hero()}
+function hero(){var n=nd(),y=new Date(Date.now()-864e5).toLocaleDateString("sv-SE"),st=(S.last===TD||S.last===y)?S.streak:0,h=new Date().getHours(),g=function(i){return document.getElementById(i)};
+g("gh").textContent=(h<12?t("gm"):h<18?t("ga"):t("ge"))+" 🌿";g("gs").textContent=n>=5?t("fin")+" 🎉":t("goal").replace("%",n);g("sk").textContent="🔥 "+st+" "+t("days");g("rn").textContent=n+"/5";
+setTimeout(function(){g("rc").style.strokeDashoffset=264*(1-Math.min(n,5)/5)},120)}
 /* ---- Ngữ pháp ---- */
 var qi=0,sc=0,qs=[];
 function qstart(){qs=Q.filter(function(x){return x[0]===S.tl});qi=0;sc=0}
@@ -120,7 +166,7 @@ function vQ(a){
 if(qi>=qs.length){a.innerHTML='<div class="card"><div class="q">'+t("score")+': '+sc+'/'+qs.length+' 🌿</div></div>';a.firstChild.appendChild(btn(t("again"),"b",function(){qstart();draw()}));return}
 var it=qs[qi],ans=it[2][0],o=it[2].slice().sort(function(){return Math.random()-.5}),c=document.createElement("div"),ex=document.createElement("div"),done=0;
 c.className="card";c.innerHTML='<div class="bar"><i style="width:'+qi/qs.length*100+'%"></i></div><div class="q">'+rub(it[1],S.tl)+'</div>';
-o.forEach(function(x){var b=document.createElement("button");b.className="o";b.innerHTML=rub(x,S.tl);b.onclick=function(e){if(done)return;done=1;var ok=x===ans;if(ok){sc++;burst(e)}b.classList.add(ok?"ok":"ko");[].forEach.call(c.querySelectorAll(".o"),function(y,i){if(o[i]===ans)y.classList.add("ok")});c.querySelector(".bar i").style.width=(qi+1)/qs.length*100+"%";explain(ex,it,x,ok);ex.appendChild(btn(t("next")+" →","b",function(){qi++;draw()}))};c.appendChild(b)});
+o.forEach(function(x){var b=document.createElement("button");b.className="o";b.innerHTML=rub(x,S.tl);b.onclick=function(e){if(done)return;done=1;mark("gr");var ok=x===ans;if(ok){sc++;burst(e)}b.classList.add(ok?"ok":"ko");[].forEach.call(c.querySelectorAll(".o"),function(y,i){if(o[i]===ans)y.classList.add("ok")});c.querySelector(".bar i").style.width=(qi+1)/qs.length*100+"%";explain(ex,it,x,ok);ex.appendChild(btn(t("next")+" →","b",function(){qi++;draw()}))};c.appendChild(b)});
 c.appendChild(ex);a.appendChild(c)}
 
 /* ---- Bài báo ---- */
@@ -128,31 +174,31 @@ var A={text:"",sents:null,sub:"rd",ai:null,q:[],busy:0,err:0};
 function split(tx){return tx.replace(/\s+/g," ").trim().split(/(?<=[.!?。！？])\s*/).filter(Boolean)}
 function alltxt(){return A.sents.map(function(x){return plain(x,S.tl)}).join(" ")}
 function mcq(p,q){var d=document.createElement("div");d.innerHTML='<div class="q" style="font-size:1.05rem">'+esc(q.q)+'</div>';var o=q.o.slice().sort(function(){return Math.random()-.5}),done=0;
-o.forEach(function(x){var b=document.createElement("button");b.className="o";b.textContent=x;b.onclick=function(e){if(done)return;done=1;var ok=x===q.o[0];if(ok)burst(e);b.classList.add(ok?"ok":"ko");[].forEach.call(d.querySelectorAll(".o"),function(y,i){if(o[i]===q.o[0])y.classList.add("ok")});if(q.why){var m=document.createElement("div");m.className="ex";m.textContent=q.why;d.appendChild(m)}};d.appendChild(b)});p.appendChild(d)}
+o.forEach(function(x){var b=document.createElement("button");b.className="o";b.textContent=x;b.onclick=function(e){if(done)return;done=1;mark("rd");var ok=x===q.o[0];if(ok)burst(e);b.classList.add(ok?"ok":"ko");[].forEach.call(d.querySelectorAll(".o"),function(y,i){if(o[i]===q.o[0])y.classList.add("ok")});if(q.why){var m=document.createElement("div");m.className="ex";m.textContent=q.why;d.appendChild(m)}};d.appendChild(b)});p.appendChild(d)}
 function allq(){var q=A.q.slice();if(A.ai)q=q.concat(A.ai.q.map(function(x){var o=x.o.slice(),c=o.splice(x.a||0,1)[0];return{q:x.q,o:[c].concat(o),why:x.why}}));return q}
-function vRd(a){var l=S.tl,all=alltxt(),ids=Object.keys(C).filter(function(id){return rx(w(id,l),l).test(all)});
+function vRd(a0){var a=document.createElement("div"),r=document.createElement("div");a.className="two";var l=S.tl,all=alltxt(),ids=Object.keys(C).filter(function(id){return rx(w(id,l),l).test(all)});
 var c=document.createElement("div");c.className="card";c.style.cssText="font-size:1.1rem;line-height:"+(l==="zh"?2.4:1.8);
 c.innerHTML=A.sents.map(function(s){var r=rub(s,l);if(l!=="zh")ids.forEach(function(id){r=r.replace(rx(w(id,l),l,1),function(m){return"<mark>"+m+"</mark>"})});return r}).join(" ");a.appendChild(c);
 var rows=ids.map(vrow).join("")+(A.ai?A.ai.v.map(function(x){return"<tr><td><b>"+esc(x.w)+"</b> <span class=mu>"+esc(x.p||"")+"</span></td><td>"+esc(x.t)+"</td></tr>"}).join(""):"");
-if(rows){var v=document.createElement("div");v.className="card";v.innerHTML="<h4>"+t("vocab")+"</h4><table>"+rows+"</table>";a.appendChild(v)}
-var q=allq(),qc=document.createElement("div");qc.className="card";if(!q.length)qc.innerHTML='<p class="mu">'+t("none")+'</p>';q.forEach(function(x){mcq(qc,x)});a.appendChild(qc)}
+if(rows){var v=document.createElement("div");v.className="card";v.innerHTML="<h4>"+t("vocab")+"</h4><table>"+rows+"</table>";r.appendChild(v)}
+var q=allq(),qc=document.createElement("div");qc.className="card";if(!q.length)qc.innerHTML='<p class="mu">'+t("none")+'</p>';q.forEach(function(x){mcq(qc,x)});r.appendChild(qc);a.appendChild(r);a0.appendChild(a)}
 function vLs(a){var l=S.tl,all=alltxt(),sg=segs(all,l),seen={},cand=[],c=document.createElement("div");c.className="card";
 sg.forEach(function(s,i){var k=s.segment.toLowerCase();if(s.isWordLike&&k.length>=(l==="zh"?2:5)&&!seen[k]){seen[k]=1;cand.push(i)}});
 var st=Math.max(1,Math.floor(cand.length/5)),pk=cand.filter(function(_,i){return i%st===0}).slice(0,5);
 c.innerHTML='<p class="mu">'+t("fill")+'</p><p style="line-height:2.3;font-size:1.1rem">'+sg.map(function(s,i){return pk.indexOf(i)>-1?'<input class="cl" data-a="'+esc(s.segment)+'" style="width:'+(s.segment.length*(l==="zh"?1.7:.75)+2)+'em">':esc(s.segment)}).join("")+'</p>';
 c.insertBefore(btn("🐢","g",function(){say(all,l,.65)}),c.firstChild);c.insertBefore(btn("▶","b",function(){say(all,l)}),c.firstChild);
-c.appendChild(btn(t("chk"),"b",function(){[].forEach.call(c.querySelectorAll("input.cl"),function(n){var ans=n.dataset.a,ok=n.value.trim().toLowerCase()===ans.toLowerCase();n.style.borderColor=ok?"var(--ol)":"var(--tc)";if(!ok&&!n.nextSibling.className){n.insertAdjacentHTML("afterend",' <b class="koc">'+esc(ans)+'</b>')}})}));a.appendChild(c)}
+c.appendChild(btn(t("chk"),"b",function(){mark("ls");[].forEach.call(c.querySelectorAll("input.cl"),function(n){var ans=n.dataset.a,ok=n.value.trim().toLowerCase()===ans.toLowerCase();n.style.borderColor=ok?"var(--ol)":"var(--tc)";if(!ok&&!n.nextSibling.className){n.insertAdjacentHTML("afterend",' <b class="koc">'+esc(ans)+'</b>')}})}));a.appendChild(c)}
 function vSp(a){var l=S.tl,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 A.sents.forEach(function(s){var c=document.createElement("div"),tx=plain(s,l),o=document.createElement("div");c.className="card";o.className="mu";
 c.innerHTML='<div style="font-size:1.1rem;line-height:'+(l==="zh"?2.3:1.6)+'">'+rub(s,l)+'</div>';
 c.appendChild(btn("🔊","g",function(){say(tx,l)}));
-c.appendChild(btn(SR?"🎤":"✓","b",function(){if(!SR){o.innerHTML='<span class="okc">'+t("ok")+'</span>';return}
-var r=new SR();r.lang=lc(l);r.onresult=function(e){var h=e.results[0][0].transcript,x=tk(tx,l),y=tk(h,l),n=x.filter(function(z){return y.indexOf(z)>-1}).length,p=Math.round(n/Math.max(1,x.length)*100);o.innerHTML=esc(h)+' — <b class="'+(p>=70?"okc":"koc")+'">'+p+'%</b>'};
+c.appendChild(btn(SR?"🎤":"✓","b",function(){if(!SR){mark("sp");o.innerHTML='<span class="okc">'+t("ok")+'</span>';return}
+var r=new SR();r.lang=lc(l);r.onresult=function(e){mark("sp");var h=e.results[0][0].transcript,x=tk(tx,l),y=tk(h,l),n=x.filter(function(z){return y.indexOf(z)>-1}).length,p=Math.round(n/Math.max(1,x.length)*100);o.innerHTML=esc(h)+' — <b class="'+(p>=70?"okc":"koc")+'">'+p+'%</b>'};
 r.onerror=function(){o.textContent="🎤 ✗"};o.textContent="…";try{r.start()}catch(e){}}));
 c.appendChild(o);a.appendChild(c)})}
 function vWr(a){var l=S.tl,seen={},ws=segs(alltxt(),l).filter(function(s){var k=s.segment.toLowerCase();if(s.isWordLike&&k.length>=(l==="zh"?2:6)&&!seen[k]){seen[k]=1;return true}}).map(function(s){return s.segment}).sort(function(x,y){return y.length-x.length}).slice(0,3);
 var ps=[t("sum"),t("use")+" "+ws.join(", ")];if(A.ai&&A.ai.wr)ps.push(A.ai.wr);
-ps.forEach(function(p){var c=document.createElement("div");c.className="card";c.innerHTML='<div class="q" style="font-size:1.05rem">'+esc(p)+'</div><textarea rows="4"></textarea>';a.appendChild(c)})}
+ps.forEach(function(p){var c=document.createElement("div");c.className="card";c.innerHTML='<div class="q" style="font-size:1.05rem">'+esc(p)+'</div><textarea rows="4"></textarea>';c.querySelector("textarea").oninput=function(e){if(e.target.value.trim().length>=15)mark("wr")};a.appendChild(c)})}
 function gen(){A.busy=1;A.err=0;draw();
 fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":S.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
 body:JSON.stringify({model:"claude-haiku-5-5",max_tokens:1500,messages:[{role:"user",content:"Article ("+LN[S.tl]+"):\n"+alltxt().slice(0,3000)+"\n\nReturn ONLY JSON, no markdown: {\"q\":[{\"q\":\"\",\"o\":[\"\",\"\",\"\"],\"a\":0,\"why\":\"\"}],\"v\":[{\"w\":\"\",\"p\":\"\",\"t\":\"\"}],\"wr\":\"\"}. 3 reading-comprehension questions written in "+LN[S.tl]+" (a = index of correct option); why, t and wr written in "+LN[S.ul]+"; v = 6 key words from the article with translation t (and pinyin in p only if the article is Chinese); wr = one writing prompt."}]})})
@@ -160,22 +206,30 @@ body:JSON.stringify({model:"claude-haiku-5-5",max_tokens:1500,messages:[{role:"u
 function vA(a){var l=S.tl,sm=SM[l],smt=sm.s.map(function(x){return plain(x,l)}).join(" ");
 if(!A.sents){var c=document.createElement("div");c.className="card";c.innerHTML='<textarea id="tx" rows="8" placeholder="'+esc(t("paste"))+'"></textarea>';var ta=c.querySelector("#tx");ta.value=A.text;ta.oninput=function(){A.text=ta.value};
 c.appendChild(btn("📄 "+t("sample"),"g",function(){A.text=smt;ta.value=smt}));
-c.appendChild(btn("▶ "+t("go"),"b",function(){var tx=A.text.trim();if(!tx)return;if(tx===smt){A.sents=sm.s.slice();A.q=[{q:sm.q[0],o:sm.q[1]}]}else{A.sents=split(tx);A.q=[]}A.sub="rd";A.ai=null;draw()}));a.appendChild(c);return}
+c.appendChild(btn("▶ "+t("go"),"b",function(){var tx=A.text.trim();if(!tx)return;if(tx===smt){A.sents=sm.s.slice();A.q=[{q:sm.q[0],o:sm.q[1]}]}else{A.sents=split(tx);A.q=[]}A.ai=null;draw()}));a.appendChild(c);return}
 var nv=document.createElement("div");nv.appendChild(btn("←","g",function(){A.sents=null;draw()}));
 [["rd","📖"],["ls","🎧"],["sp","🎤"],["wr","✍️"]].forEach(function(x){nv.appendChild(btn(x[1]+" "+t(x[0]),x[0]===A.sub?"b":"g",function(){A.sub=x[0];draw()}))});
 if(S.key&&!A.ai)nv.appendChild(btn("✨ "+(A.busy?t("busy"):t("ai")),"g",function(){if(!A.busy)gen()}));
 a.appendChild(nv);if(A.err){var e=document.createElement("p");e.className="mu koc";e.textContent="⚠️ API key / network?";a.appendChild(e)}
-({rd:vRd,ls:vLs,sp:vSp,wr:vWr})[A.sub](a)}
+var vw=a;if(A.sub==="sp"||A.sub==="wr"){vw=document.createElement("div");vw.className="grid2";a.appendChild(vw)}
+({rd:vRd,ls:vLs,sp:vSp,wr:vWr})[A.sub](vw)}
 
+var SK=[["gr","📝","--c1"],["rd","📖","--c3"],["ls","🎧","--c2"],["sp","🎤","--c4"],["wr","✍️","--c5"]],SC={};SK.forEach(function(s){SC[s[0]]=s[2]});
+function vH(a){var g=document.createElement("div"),d=S.done[TD]||{};g.className="skills";
+SK.forEach(function(s,i){var b=document.createElement("button"),k=d[s[0]];b.className="sk";b.style.background="var("+s[2]+")";b.style.animationDelay=i*70+"ms";
+b.innerHTML='<div class="row"><span class="ic">'+s[1]+'</span><span class="ck'+(k?" on":"")+'">'+(k?"✓":"")+'</span></div><div class="sn">'+t(s[0])+'</div>';
+b.onclick=function(){if(s[0]==="gr")tab="gr";else{tab="ar";A.sub=s[0]}location.hash=tab;draw()};g.appendChild(b)});a.appendChild(g)}
 /* ---- Cài đặt ---- */
 function vS(a){var c=document.createElement("div");c.className="card";c.innerHTML='<div class="q">'+t("key")+'</div><input type="password" id="k" autocomplete="off" placeholder="sk-ant-…"><p class="mu">'+t("keynote")+'</p>';var k=c.querySelector("#k");k.value=S.key;k.oninput=function(){S.key=k.value.trim();save()};a.appendChild(c)}
 
 /* ---- Khung chính ---- */
-var tab=location.hash.slice(1);if(["gr","ar","st"].indexOf(tab)<0)tab="gr";
+var tab=location.hash.slice(1);if(["hm","gr","ar","st"].indexOf(tab)<0)tab="hm";
+var TB=[["hm","🏠"],["gr","📝"],["ar","📰"],["st","⚙️"]];
 function draw(){document.documentElement.lang=S.ul;document.getElementById("l1").textContent=t("tl");document.getElementById("l2").textContent=t("ul");
 var n=document.getElementById("nav");n.innerHTML="";
-[["gr","📝 "],["ar","📰 "],["st","⚙️ "]].forEach(function(x){var b=btn(x[1]+t(x[0]),tab===x[0]?"on":"",function(){tab=x[0];location.hash=tab;draw()});b.style.margin="0";n.appendChild(b)});
-var a=document.getElementById("app");a.innerHTML="";({gr:vQ,ar:vA,st:vS})[tab](a)}
+TB.forEach(function(x){var b=btn(x[1]+" "+t(x[0]),tab===x[0]?"on":"",function(){tab=x[0];location.hash=tab;draw()});b.style.margin="0";n.appendChild(b)});
+var a=document.getElementById("app"),sk=tab==="gr"?"--c1":tab==="ar"&&A.sents?SC[A.sub]:"";a.innerHTML="";a.style.setProperty("--tint",sk?"var("+sk+")":"var(--cd)");
+({hm:vH,gr:vQ,ar:vA,st:vS})[tab](a);hero()}
 ["tl","ul"].forEach(function(id){var s=document.getElementById(id);LG.forEach(function(x){var o=document.createElement("option");o.value=x[0];o.textContent=x[1];s.appendChild(o)});s.value=S[id];
 s.onchange=function(){S[id]=s.value;save();if(id==="tl"){A.sents=null;A.text="";A.ai=null;qstart()}draw()}});
 qstart();draw();
