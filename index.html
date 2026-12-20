@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Français Quotidien – Tiếng Pháp B2-C2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2347b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Français">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--tx:#1d2433;--mu:#667085;--ac:#2347b8;--acs:#e6ecff;--ok:#16794a;--ko:#b42318;--bd:#e3dfd6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161c;--card:#1e222b;--tx:#eceff4;--mu:#9aa3b2;--ac:#8fa8ff;--acs:#27304d;--ok:#4cc38a;--ko:#ff8a80;--bd:#333948;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161c;--card:#1e222b;--tx:#eceff4;--mu:#9aa3b2;--ac:#8fa8ff;--acs:#27304d;--ok:#4cc38a;--ko:#ff8a80;--bd:#333948;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 16px 8px;max-width:760px;margin:auto}
+h1{margin:0;font-size:1.5rem}h1 span{color:var(--ac)}
+.sub{color:var(--mu);font-size:.9rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:760px;margin:auto}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:.9rem}
+nav button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+main{max-width:760px;margin:auto;padding:8px 16px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:10px 0}
+.fr{font-size:1.15rem;font-weight:600}
+button.b{background:var(--ac);color:var(--bg);border:0;border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;margin:4px 6px 4px 0}
+button.g{background:var(--acs);color:var(--ac)}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 12px;border-radius:10px;margin:6px 0;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 15%,transparent)}
+textarea,input[type=text]{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit}
+textarea{min-height:130px}
+.mu{color:var(--mu);font-size:.88rem}.ok{color:var(--ok)}.ko{color:var(--ko)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{text-align:center}.stat b{font-size:1.8rem;display:block;color:var(--ac)}
+.bar{height:8px;background:var(--acs);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><h1>🇫🇷 Français <span>Quotidien</span></h1><div class="sub">Nghe · Nói · Đọc · Viết — trình độ B2 → C2, 10 phút mỗi ngày, miễn phí</div></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+var S={streak:0,last:"",done:{},docs:[],writes:[],level:""};
+try{var raw=localStorage.getItem("fq");if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem("fq",JSON.stringify(S))}catch(e){}}
+var today=new Date().toISOString().slice(0,10);
+function mark(k){if(!S.done[today])S.done[today]={};S.done[today][k]=1;if(S.last!==today){var y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=today}save()}
+function $(h){var d=document.createElement("div");d.innerHTML=h;return d}
+function speak(t,r){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=r||.9;speechSynthesis.speak(u)}catch(e){}}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z\s]/g," ").split(/\s+/).filter(Boolean)}
+var day=Math.floor(Date.now()/864e5);
+var LISTEN=[
+{t:"Selon les dernières études, le télétravail améliore la productivité, à condition que les salariés conservent des liens réguliers avec leurs équipes.",q:"Quelle condition est posée ?",o:["Garder le contact avec ses collègues","Travailler moins d’heures","Changer d’entreprise"],a:0},
+{t:"Le gouvernement a annoncé un plan de rénovation énergétique qui devrait réduire de moitié la facture de chauffage des ménages d’ici dix ans.",q:"Quel est l’objectif annoncé ?",o:["Supprimer le chauffage collectif","Diminuer de 50 % la facture de chauffage","Augmenter les aides à l’achat"],a:1},
+{t:"Bien que le projet ait suscité de vives critiques, la mairie a décidé de le maintenir, estimant qu’il répondait à un besoin urgent.",q:"Quelle est la décision de la mairie ?",o:["Abandonner le projet","Reporter le vote","Maintenir le projet"],a:2},
+{t:"Contrairement à ce que l’on pourrait croire, les orages sont plus fréquents au printemps qu’en été dans cette région.",q:"Quand les orages sont-ils les plus fréquents ?",o:["En été","Au printemps","En automne"],a:1}];
+var SPEAK=[["Il est indispensable que nous trouvions une solution avant que la situation ne s’aggrave.","Cần thiết phải tìm ra giải pháp trước khi tình hình xấu đi (subjonctif)."],["Si j’avais su que les prix augmenteraient autant, j’aurais acheté cet appartement plus tôt.","Nếu biết giá tăng nhiều thế, tôi đã mua căn hộ sớm hơn (hypothèse passée)."],["Quoi qu’il en soit, je tiens à souligner que cette réforme ne résoudra pas tous les problèmes.","Dù thế nào, tôi muốn nhấn mạnh cải cách này sẽ không giải quyết mọi vấn đề."],["Les chaussettes de l’archiduchesse sont-elles sèches, archi-sèches ?","Câu líu lưỡi (virelangue) để luyện phát âm."],["En ce qui concerne le budget, je suis tout à fait d’accord avec vous, mais je nuancerais quelque peu votre propos.","Về ngân sách, tôi hoàn toàn đồng ý nhưng sẽ nói nhẹ hơn một chút (nuancer)."]];
+var READ=[{title:"La semaine de quatre jours",t:"Plusieurs entreprises européennes expérimentent la semaine de quatre jours sans réduction de salaire. Les premiers bilans sont plutôt encourageants : les employés se disent moins stressés et l’absentéisme recule. Toutefois, certains économistes mettent en garde contre une généralisation hâtive, rappelant que les secteurs de la santé ou de l’industrie ne peuvent pas s’adapter aussi facilement que les services numériques. Le débat porte désormais moins sur la faisabilité que sur l’équité entre les métiers.",qs:[["Quel est le bilan des premières expériences ?","Plutôt positif",["Plutôt positif","Catastrophique","Impossible à évaluer"]],["Pourquoi certains économistes sont-ils prudents ?","Tous les secteurs ne peuvent pas s’adapter",["Les salaires baissent","Tous les secteurs ne peuvent pas s’adapter","Les employés refusent"]],["Sur quoi porte désormais le débat ?","L’équité entre les métiers",["La baisse des salaires","Le télétravail","L’équité entre les métiers"]]]},
+{title:"Le paradoxe de l’abondance",t:"À l’ère du numérique, l’accès à l’information n’a jamais été aussi aisé, et pourtant les sociologues observent une défiance croissante envers les médias. Ce paradoxe s’explique en partie par la saturation des contenus : face à un flux ininterrompu, le lecteur peine à hiérarchiser les sources et se replie sur celles qui confortent ses opinions. Certains plaident dès lors pour une éducation aux médias dès l’école primaire, seule capable, selon eux, d’armer durablement les citoyens.",qs:[["Quel paradoxe est décrit ?","Plus d’information mais moins de confiance",["Plus d’information mais moins de confiance","Moins de médias mais plus de lecteurs","Plus de journalistes mais moins d’articles"]],["Pourquoi le lecteur se replie-t-il sur certaines sources ?","Elles confirment ses opinions",["Elles sont gratuites","Elles confirment ses opinions","Elles sont plus courtes"]],["Que proposent certains ?","Une éducation aux médias dès l’école primaire",["Interdire les réseaux","Une éducation aux médias dès l’école primaire","Réduire le nombre de journaux"]]]}];
+var WRITE=["Rédigez un texte argumenté (150–200 mots) : le télétravail doit-il devenir la norme ?","Écrivez une lettre de motivation formelle pour un poste à l’étranger (150 mots).","Résumez en 100 mots un article récent que vous avez lu, avec au moins trois connecteurs logiques (cependant, en revanche, par conséquent…).","Rédigez une lettre de réclamation formelle adressée à un service client.","Donnez votre point de vue sur l’impact des réseaux sociaux sur les jeunes. Utilisez le subjonctif et au moins deux concessions."];
+var TEST=[["Bien qu’il ___ fatigué, il a continué.",["est","soit","sera"],1,"B2"],["La maison ___ je rêve est très chère.",["que","où","dont"],2,"B2"],["Elle m’a dit qu’elle ___ déjà mangé.",["a","avait","aura"],1,"B2"],["Si j’avais su, je ne ___ pas venu.",["serais","suis","serai"],0,"B2"],["Je doute qu’il ___ raison.",["a","ait","aura"],1,"B2"],
+["Quelles que ___ les raisons de son départ, il aurait dû prévenir.",["soient","sont","seront"],0,"C1"],["Les lettres que j’ai ___ ne sont jamais arrivées.",["écrit","écrites","écrite"],1,"C1"],["Il fallait que je ___ lui parler avant son départ.",["puisse","peux","pourrai"],0,"C1"],["Ce rapport est ___ : il ne laisse aucune place au doute.",["irréfutable","inévitable","irrésistible"],0,"C1"],["Il est probable qu’il ___ demain.",["vienne","viendra","viendrait"],1,"C1"],
+["Nous nous sommes ___ la parole.",["coupé","coupée","coupés"],0,"C2"],["« Il a pris la mouche » signifie :",["Il s’est vexé","Il a eu peur","Il est parti"],0,"C2"],["« Pléthorique » signifie :",["insuffisant","surabondant","exceptionnel"],1,"C2"],["Quand bien même il ___ tout, il resterait insatisfait.",["a","aura","aurait"],2,"C2"],["Passé simple de « tenir » à la 3e personne du pluriel :",["tiennent","tinrent","tenèrent"],1,"C2"]];
+var TABS=[["home","🏠 Hôm nay"],["listen","👂 Nghe"],["speak","🎤 Nói"],["read","📖 Đọc"],["write","✍️ Viết"],["docs","📚 Tài liệu"],["test","🎯 Kiểm tra"]];
+var cur=location.hash.slice(1)||"home";
+function nav(){var n=document.getElementById("nav");n.innerHTML="";TABS.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];if(t[0]===cur)b.className="on";b.onclick=function(){go(t[0])};n.appendChild(b)})}
+function go(k){cur=k;location.hash=k;nav();render()}
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(h&&h!==cur&&TABS.some(function(t){return t[0]===h})){cur=h;nav();render()}});
+function render(){var a=document.getElementById("app");a.innerHTML="";window["v_"+cur](a)}
+function v_home(a){var d=S.done[today]||{},n=Object.keys(d).length;
+a.appendChild($('<div class="card grid"><div class="stat"><b>'+S.streak+'🔥</b>ngày liên tiếp</div><div class="stat"><b>'+n+'/4</b>kỹ năng hôm nay</div><div class="stat"><b>'+(S.level||"—")+'</b>trình độ</div></div>'));
+var el=$('<div class="card"><div class="fr">Nhiệm vụ hôm nay</div><div class="bar"><i style="width:'+n*25+'%"></i></div></div>');
+[["listen","👂 Nghe"],["speak","🎤 Nói"],["read","📖 Đọc"],["write","✍️ Viết"]].forEach(function(s){var b=document.createElement("button");b.className="b"+(d[s[0]]?" g":"");b.textContent=(d[s[0]]?"✓ ":"")+s[1];b.onclick=function(){go(s[0])};el.appendChild(b)});
+a.appendChild(el);
+if(!S.level)a.appendChild($('<div class="card">Chưa biết trình độ? Làm bài <b>kiểm tra miễn phí</b> 15 câu (B2–C2) ở thẻ “Kiểm tra”.</div>'))}
+function quizBlock(parent,q,opts,ans,onDone){var box=document.createElement("div");box.innerHTML='<div class="fr">'+q+'</div>';var fin=false;opts.forEach(function(o,i){var b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=function(){if(fin)return;fin=true;var all=box.querySelectorAll(".opt");all[ans].classList.add("ok");if(i!==ans)b.classList.add("ko");onDone(i===ans)};box.appendChild(b)});parent.appendChild(box)}
+function v_listen(a){var i=day%LISTEN.length,it=LISTEN[i],c=document.createElement("div");c.className="card";
+c.innerHTML='<div class="mu">Bấm nghe (có thể nghe nhiều lần), rồi trả lời.</div>';
+[["▶ Nghe","1"],["🐢 Chậm",".6"]].forEach(function(x){var b=document.createElement("button");b.className="b";b.textContent=x[0];b.onclick=function(){speak(it.t,+x[1]*(x[1]==="1"?.9:1))};c.appendChild(b)});
+var r=document.createElement("div");quizBlock(c,it.q,it.o,it.a,function(ok){mark("listen");r.innerHTML='<p class="'+(ok?"ok":"ko")+'">'+(ok?"Chính xác !":"Chưa đúng.")+'</p><p class="fr">'+it.t+'</p>'});c.appendChild(r);a.appendChild(c);
+a.appendChild($('<div class="card mu">Mẹo: nghe lại rồi chép chính tả (dictée) vào vở để luyện thêm. Nếu không nghe thấy tiếng, hãy kiểm tra giọng Pháp trong thiết bị.</div>'))}
+function v_speak(a){var p=SPEAK[day%SPEAK.length],c=document.createElement("div");c.className="card";
+c.innerHTML='<div class="fr">'+p[0]+'</div><div class="mu">'+p[1]+'</div>';
+var b1=document.createElement("button");b1.className="b g";b1.textContent="▶ Nghe mẫu";b1.onclick=function(){speak(p[0])};c.appendChild(b1);
+var out=document.createElement("div"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){var b2=document.createElement("button");b2.className="b";b2.textContent="🎤 Nói";b2.onclick=function(){var r=new SR();r.lang="fr-FR";r.onresult=function(e){var h=e.results[0][0].transcript,w=norm(p[0]),hs=norm(h),ok=w.filter(function(x){return hs.indexOf(x)>-1}).length,sc=Math.round(ok/w.length*100);out.innerHTML='<p>Bạn nói: <i>'+esc(h)+'</i></p><p class="'+(sc>=70?"ok":"ko")+'">Độ khớp: '+sc+'%</p>';mark("speak")};r.onerror=function(){out.textContent="Không thu được âm. Hãy cho phép micro rồi thử lại."};out.textContent="Đang nghe…";try{r.start()}catch(e){}};c.appendChild(b2)}
+else{var m=document.createElement("p");m.className="mu";m.textContent="Trình duyệt này chưa hỗ trợ nhận dạng giọng nói (hãy thử Chrome hoặc Safari). Bạn vẫn có thể nghe mẫu rồi đọc to theo.";c.appendChild(m);var b3=document.createElement("button");b3.className="b";b3.textContent="✓ Mình đã đọc to xong";b3.onclick=function(){mark("speak");out.innerHTML='<p class="ok">Tốt lắm !</p>'};c.appendChild(b3)}
+c.appendChild(out);a.appendChild(c)}
+function v_read(a){var t=READ[day%READ.length],c=document.createElement("div");c.className="card";
+c.innerHTML='<div class="fr">'+t.title+'</div><p>'+t.t+'</p>';var b=document.createElement("button");b.className="b g";b.textContent="🔊 Nghe bài";b.onclick=function(){speak(t.t)};c.appendChild(b);
+var left=t.qs.length;t.qs.forEach(function(q){var o=q[2].slice(),ans=o.indexOf(q[1]);quizBlock(c,q[0],o,ans,function(){if(--left===0)mark("read")})});a.appendChild(c)}
+function v_write(a){var pr=WRITE[day%WRITE.length],c=document.createElement("div");c.className="card";
+c.innerHTML='<div class="fr">'+pr+'</div><textarea id="wt" placeholder="Écrivez ici en français…"></textarea><div class="mu" id="wc">0 từ</div><div class="mu">Tự kiểm tra: ☐ subjonctif và concordance des temps · ☐ connecteurs logiques · ☐ registre soutenu · ☐ từ vựng đa dạng (tránh « faire », « chose »)</div>';
+var b=document.createElement("button");b.className="b";b.textContent="💾 Lưu bài";c.appendChild(b);
+var ta=c.querySelector("#wt");ta.oninput=function(){c.querySelector("#wc").textContent=(ta.value.trim()?ta.value.trim().split(/\s+/).length:0)+" từ"};
+b.onclick=function(){if(ta.value.trim().length<10)return;S.writes.unshift({d:today,p:pr,t:ta.value});S.writes=S.writes.slice(0,20);mark("write");ta.value="";go("write")};
+a.appendChild(c);
+if(S.writes.length){var h=document.createElement("div");h.className="card";h.innerHTML='<b>Bài đã lưu</b>'+S.writes.map(function(w){return'<p class="mu">'+w.d+' — '+esc(w.p)+'<br><span style="color:var(--tx)">'+esc(w.t)+'</span></p>'}).join("");a.appendChild(h)}
+a.appendChild($('<div class="card mu">Mẹo: dán bài viết vào Claude hoặc nhờ giáo viên/bạn bè sửa lỗi.</div>'))}
+function v_docs(a){var c=document.createElement("div");c.className="card";
+c.innerHTML='<div class="fr">Thêm tài liệu</div><input type="text" id="dt" placeholder="Tiêu đề"><p></p><textarea id="db" placeholder="Dán văn bản tiếng Pháp (bài báo, hội thoại, từ vựng…)"></textarea>';
+var b=document.createElement("button");b.className="b";b.textContent="＋ Lưu";b.onclick=function(){var t=c.querySelector("#dt").value.trim(),x=c.querySelector("#db").value.trim();if(!t||!x)return;S.docs.unshift({t:t,x:x});save();render()};c.appendChild(b);a.appendChild(c);
+S.docs.forEach(function(d,i){var e=document.createElement("div");e.className="card";e.innerHTML='<div class="fr">'+esc(d.t)+'</div><p>'+esc(d.x).slice(0,400).replace(/\n/g,"<br>")+(d.x.length>400?"…":"")+'</p>';
+var l=document.createElement("button");l.className="b g";l.textContent="🔊 Nghe";l.onclick=function(){speak(d.x.slice(0,1500))};
+var x=document.createElement("button");x.className="b g";x.textContent="🗑 Xóa";x.onclick=function(){S.docs.splice(i,1);save();render()};e.appendChild(l);e.appendChild(x);a.appendChild(e)});
+var s=document.createElement("div");s.className="card";s.innerHTML='<div class="fr">Chia sẻ tài liệu</div><p class="mu">Tạo mã để gửi cho bạn bè (qua chat/email). Họ dán mã vào ô bên dưới để nhập tài liệu.</p><textarea id="sh" placeholder="Mã chia sẻ"></textarea>';
+var e1=document.createElement("button");e1.className="b";e1.textContent="📤 Tạo mã";e1.onclick=function(){s.querySelector("#sh").value=btoa(unescape(encodeURIComponent(JSON.stringify(S.docs))));try{s.querySelector("#sh").select();document.execCommand("copy")}catch(e){}};
+var i1=document.createElement("button");i1.className="b g";i1.textContent="📥 Nhập mã";var m=document.createElement("p");m.className="mu";
+i1.onclick=function(){try{var d=JSON.parse(decodeURIComponent(escape(atob(s.querySelector("#sh").value.trim()))));if(!Array.isArray(d))throw 0;S.docs=d.concat(S.docs);save();render()}catch(e){m.textContent="Mã không hợp lệ."}};
+s.appendChild(e1);s.appendChild(i1);s.appendChild(m);a.appendChild(s)}
+function v_test(a){var i=0,sc=0,by={},c=document.createElement("div");c.className="card";a.appendChild(c);
+function show(){c.innerHTML="";if(i>=TEST.length){var b2=by.B2||0,c1=by.C1||0,c2=by.C2||0,lv=b2<3?"B1 hoặc thấp hơn":c1<3?"B2":c2<3?"C1":"C2";S.level=lv;save();c.innerHTML='<div class="fr">Kết quả: '+sc+'/'+TEST.length+'</div><p>Trình độ ước tính: <b style="font-size:1.6rem;color:var(--ac)">'+lv+'</b></p><p class="mu">B2: '+b2+'/5 · C1: '+c1+'/5 · C2: '+c2+'/5. Đây là bài kiểm tra nhanh về ngữ pháp và từ vựng, chỉ mang tính tham khảo. Muốn có chứng chỉ chính thức, hãy xem DALF (C1–C2) hoặc TCF/TEF.</p>';var b=document.createElement("button");b.className="b";b.textContent="Làm lại";b.onclick=function(){i=0;sc=0;by={};show()};c.appendChild(b);return}
+var t=TEST[i];c.innerHTML='<div class="mu">Câu '+(i+1)+'/'+TEST.length+'</div><div class="bar"><i style="width:'+i/TEST.length*100+'%"></i></div>';
+quizBlock(c,t[0],t[1],t[2],function(ok){if(ok){sc++;by[t[3]]=(by[t[3]]||0)+1}setTimeout(function(){i++;show()},900)})}
+show()}
+nav();render();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}
+</script>
+</body>
+</html>
